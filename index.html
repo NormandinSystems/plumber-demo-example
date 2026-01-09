@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AquaFlow Plumbing | 24/7 Emergency Services</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            700: '#0369a1',
+                            800: '#075985',
+                            900: '#0c4a6e',
+                        },
+                        accent: {
+                            500: '#f59e0b',
+                            600: '#d97706',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom Styles for non-Tailwind needs */
+        .hero-pattern {
+            background-color: #0c4a6e;
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%230ea5e9' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+        
+        .glass-form {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+        }
+
+        /* Mobile specific floating button spacer */
+        .mb-safe-area {
+            margin-bottom: env(safe-area-inset-bottom);
+        }
+    </style>
+</head>
+<body class="font-sans text-gray-800 antialiased bg-gray-50">
+
+    <!-- Sticky Header -->
+    <header class="fixed w-full bg-white shadow-md z-50 transition-all duration-300" id="header">
+        <div class="container mx-auto px-4 md:px-6">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <a href="#" class="flex items-center gap-2 group">
+                    <div class="bg-brand-600 text-white p-2 rounded-lg group-hover:bg-brand-700 transition-colors">
+                        <i data-lucide="droplets" class="w-6 h-6"></i>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="text-xl font-bold text-gray-900 leading-none">AquaFlow</span>
+                        <span class="text-xs text-brand-600 font-semibold tracking-wider uppercase">Plumbing & HVAC</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Nav -->
+                <nav class="hidden md:flex items-center gap-8">
+                    <a href="#services" class="text-gray-600 hover:text-brand-600 font-medium transition-colors">Services</a>
+                    <a href="#about" class="text-gray-600 hover:text-brand-600 font-medium transition-colors">About</a>
+                    <a href="#reviews" class="text-gray-600 hover:text-brand-600 font-medium transition-colors">Reviews</a>
+                    <div class="flex items-center gap-4 pl-4 border-l border-gray-200">
+                        <div class="flex flex-col text-right hidden lg:block">
+                            <span class="text-xs text-gray-500 uppercase tracking-wide">24/7 Emergency</span>
+                            <span class="font-bold text-gray-900">(555) 123-4567</span>
+                        </div>
+                        <a href="#contact" class="bg-accent-500 hover:bg-accent-600 text-white px-6 py-2.5 rounded-full font-bold shadow-lg shadow-accent-500/30 transition-all hover:scale-105 flex items-center gap-2">
+                            <span>Get a Quote</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+                </nav>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" class="md:hidden text-gray-600 hover:text-brand-600 p-2">
+                    <i data-lucide="menu" class="w-8 h-8"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Panel -->
+        <div id="mobile-menu" class="fixed inset-0 bg-white z-40 transform translate-x-full transition-transform duration-300 md:hidden pt-24 px-6 flex flex-col gap-6 shadow-2xl">
+            <a href="#services" class="text-xl font-medium text-gray-800 border-b border-gray-100 pb-4 mobile-link">Services</a>
+            <a href="#about" class="text-xl font-medium text-gray-800 border-b border-gray-100 pb-4 mobile-link">About Us</a>
+            <a href="#reviews" class="text-xl font-medium text-gray-800 border-b border-gray-100 pb-4 mobile-link">Reviews</a>
+            <a href="#contact" class="text-xl font-medium text-gray-800 border-b border-gray-100 pb-4 mobile-link">Contact</a>
+            
+            <div class="mt-auto mb-8">
+                <a href="tel:5551234567" class="flex items-center justify-center gap-2 w-full bg-brand-600 text-white py-4 rounded-xl font-bold text-lg shadow-lg">
+                    <i data-lucide="phone" class="w-5 h-5"></i>
+                    Call (555) 123-4567
+                </a>
+            </div>
+            
+            <button id="close-menu-btn" class="absolute top-6 right-6 text-gray-500">
+                <i data-lucide="x" class="w-8 h-8"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative pt-28 pb-20 lg:pt-36 lg:pb-32 overflow-hidden hero-pattern">
+        <!-- Background Overlay Image -->
+        <div class="absolute inset-0 z-0 opacity-10">
+             <!-- Using a pattern instead of a large image for speed and reliability, style defined in head -->
+        </div>
+
+        <div class="container mx-auto px-4 md:px-6 relative z-10">
+            <div class="flex flex-col lg:flex-row items-center gap-12 lg:gap-20">
+                
+                <!-- Hero Content -->
+                <div class="lg:w-1/2 text-white">
+                    <div class="inline-flex items-center gap-2 bg-brand-800/50 backdrop-blur-sm border border-brand-700 px-3 py-1 rounded-full text-sm font-medium text-brand-100 mb-6">
+                        <span class="relative flex h-2 w-2">
+                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent-500 opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-2 w-2 bg-accent-500"></span>
+                        </span>
+                        Available 24/7 for Emergencies
+                    </div>
+                    
+                    <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight mb-6">
+                        Reliable Plumbing. <br>
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-200 to-white">No Hidden Fees.</span>
+                    </h1>
+                    
+                    <p class="text-lg text-brand-100 mb-8 max-w-lg leading-relaxed">
+                        From leaky faucets to full pipe replacements, our licensed experts are here to help. Fast response times and 100% satisfaction guaranteed.
+                    </p>
+                    
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <a href="#contact" class="bg-accent-500 hover:bg-accent-600 text-white px-8 py-4 rounded-lg font-bold text-center shadow-lg shadow-accent-500/20 transition-transform hover:-translate-y-1">
+                            Request Service
+                        </a>
+                        <a href="tel:5551234567" class="bg-white/10 hover:bg-white/20 backdrop-blur-sm text-white border border-white/20 px-8 py-4 rounded-lg font-bold text-center transition-all flex items-center justify-center gap-2">
+                            <i data-lucide="phone-call" class="w-5 h-5"></i>
+                            (555) 123-4567
+                        </a>
+                    </div>
+                    
+                    <div class="mt-12 flex items-center gap-8 text-brand-200 text-sm font-medium">
+                        <div class="flex items-center gap-2">
+                            <i data-lucide="shield-check" class="w-5 h-5 text-accent-500"></i>
+                            Licensed & Insured
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <i data-lucide="star" class="w-5 h-5 text-accent-500"></i>
+                            4.9/5 Rating
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hero Form -->
+                <div class="lg:w-1/2 w-full max-w-md">
+                    <div class="glass-form p-8 rounded-2xl shadow-2xl border border-white/20 relative overflow-hidden">
+                        <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-brand-500 to-accent-500"></div>
+                        <h3 class="text-2xl font-bold text-gray-900 mb-2">Get a Free Estimate</h3>
+                        <p class="text-gray-500 mb-6 text-sm">Fill out the form below and we'll get back to you within 30 minutes.</p>
+                        
+                        <form id="hero-form" onsubmit="handleFormSubmit(event)" class="space-y-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Name</label>
+                                <input type="text" required class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none transition-all" placeholder="John Doe">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Phone Number</label>
+                                <input type="tel" required class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none transition-all" placeholder="(555) 123-4567">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Issue Type</label>
+                                <select class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none transition-all bg-white">
+                                    <option>General Plumbing</option>
+                                    <option>Drain Cleaning</option>
+                                    <option>Water Heater</option>
+                                    <option>Leak Repair</option>
+                                    <option>Emergency</option>
+                                </select>
+                            </div>
+                            <button type="submit" class="w-full bg-brand-600 hover:bg-brand-700 text-white font-bold py-3 rounded-lg shadow-lg transition-colors flex justify-center items-center gap-2">
+                                <span>Submit Request</span>
+                                <i data-lucide="send" class="w-4 h-4"></i>
+                            </button>
+                        </form>
+                        
+                        <!-- Success Message (Hidden by default) -->
+                        <div id="form-success" class="hidden absolute inset-0 bg-white flex flex-col items-center justify-center text-center p-6 animate-fade-in">
+                            <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mb-4">
+                                <i data-lucide="check" class="w-8 h-8 text-green-600"></i>
+                            </div>
+                            <h4 class="text-xl font-bold text-gray-900 mb-2">Request Received!</h4>
+                            <p class="text-gray-600">We'll give you a call shortly to confirm your appointment details.</p>
+                            <button onclick="resetForm()" class="mt-6 text-brand-600 font-medium hover:underline">Send another request</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-20 bg-white">
+        <div class="container mx-auto px-4 md:px-6">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-brand-600 font-bold uppercase tracking-wider text-sm">Our Services</span>
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mt-2 mb-4">Complete Plumbing Solutions</h2>
+                <p class="text-gray-600 text-lg">We handle everything from minor repairs to major installations with the same level of care and expertise.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Service Card 1 -->
+                <div class="group p-8 rounded-2xl bg-gray-50 hover:bg-white hover:shadow-xl border border-transparent hover:border-gray-100 transition-all duration-300">
+                    <div class="w-14 h-14 bg-blue-100 text-brand-600 rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <i data-lucide="wrench" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Plumbing Repairs</h3>
+                    <p class="text-gray-600 mb-4">Fixing leaks, broken pipes, and dripping faucets quickly to prevent water damage.</p>
+                    <a href="#contact" class="inline-flex items-center text-brand-600 font-semibold group-hover:translate-x-1 transition-transform">
+                        Learn more <i data-lucide="chevron-right" class="w-4 h-4 ml-1"></i>
+                    </a>
+                </div>
+
+                <!-- Service Card 2 -->
+                <div class="group p-8 rounded-2xl bg-gray-50 hover:bg-white hover:shadow-xl border border-transparent hover:border-gray-100 transition-all duration-300">
+                    <div class="w-14 h-14 bg-orange-100 text-accent-600 rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <i data-lucide="flame" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Water Heaters</h3>
+                    <p class="text-gray-600 mb-4">Installation and repair of tankless and traditional water heater systems.</p>
+                    <a href="#contact" class="inline-flex items-center text-brand-600 font-semibold group-hover:translate-x-1 transition-transform">
+                        Learn more <i data-lucide="chevron-right" class="w-4 h-4 ml-1"></i>
+                    </a>
+                </div>
+
+                <!-- Service Card 3 -->
+                <div class="group p-8 rounded-2xl bg-gray-50 hover:bg-white hover:shadow-xl border border-transparent hover:border-gray-100 transition-all duration-300">
+                    <div class="w-14 h-14 bg-teal-100 text-teal-600 rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <i data-lucide="waves" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Drain Cleaning</h3>
+                    <p class="text-gray-600 mb-4">Advanced hydro-jetting and rooter services to clear stubborn clogs instantly.</p>
+                    <a href="#contact" class="inline-flex items-center text-brand-600 font-semibold group-hover:translate-x-1 transition-transform">
+                        Learn more <i data-lucide="chevron-right" class="w-4 h-4 ml-1"></i>
+                    </a>
+                </div>
+
+                <!-- Service Card 4 -->
+                <div class="group p-8 rounded-2xl bg-gray-50 hover:bg-white hover:shadow-xl border border-transparent hover:border-gray-100 transition-all duration-300">
+                    <div class="w-14 h-14 bg-purple-100 text-purple-600 rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <i data-lucide="bath" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Bathroom Remodels</h3>
+                    <p class="text-gray-600 mb-4">Upgrading fixtures, toilets, showers, and tubs for a modern look and feel.</p>
+                    <a href="#contact" class="inline-flex items-center text-brand-600 font-semibold group-hover:translate-x-1 transition-transform">
+                        Learn more <i data-lucide="chevron-right" class="w-4 h-4 ml-1"></i>
+                    </a>
+                </div>
+
+                <!-- Service Card 5 -->
+                <div class="group p-8 rounded-2xl bg-gray-50 hover:bg-white hover:shadow-xl border border-transparent hover:border-gray-100 transition-all duration-300">
+                    <div class="w-14 h-14 bg-red-100 text-red-600 rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <i data-lucide="siren" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Emergency Services</h3>
+                    <p class="text-gray-600 mb-4">24/7 rapid response for burst pipes, sewage backups, and gas leaks.</p>
+                    <a href="#contact" class="inline-flex items-center text-brand-600 font-semibold group-hover:translate-x-1 transition-transform">
+                        Learn more <i data-lucide="chevron-right" class="w-4 h-4 ml-1"></i>
+                    </a>
+                </div>
+
+                <!-- Service Card 6 -->
+                <div class="group p-8 rounded-2xl bg-gray-50 hover:bg-white hover:shadow-xl border border-transparent hover:border-gray-100 transition-all duration-300">
+                    <div class="w-14 h-14 bg-indigo-100 text-indigo-600 rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <i data-lucide="search-check" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Camera Inspection</h3>
+                    <p class="text-gray-600 mb-4">Non-invasive sewer line inspections to accurately diagnose hidden problems.</p>
+                    <a href="#contact" class="inline-flex items-center text-brand-600 font-semibold group-hover:translate-x-1 transition-transform">
+                        Learn more <i data-lucide="chevron-right" class="w-4 h-4 ml-1"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trust/About Section -->
+    <section id="about" class="py-20 bg-brand-900 text-white relative overflow-hidden">
+        <!-- Decoration -->
+        <div class="absolute top-0 right-0 -mr-20 -mt-20 w-80 h-80 bg-brand-800 rounded-full blur-3xl opacity-50"></div>
+        <div class="absolute bottom-0 left-0 -ml-20 -mb-20 w-80 h-80 bg-brand-600 rounded-full blur-3xl opacity-30"></div>
+
+        <div class="container mx-auto px-4 md:px-6 relative z-10">
+            <div class="flex flex-col md:flex-row items-center gap-12">
+                <div class="md:w-1/2">
+                    <img src="tools.avif" 
+                         alt="Plumber working" 
+                         class="rounded-2xl shadow-2xl border-4 border-brand-700 w-full object-cover h-[500px]"
+                         onerror="this.src='https://placehold.co/600x500/0369a1/ffffff?text=Plumber+Image'">
+                    <!-- Experience Badge -->
+                    <div class="hidden md:flex absolute bottom-12 left-12 bg-white text-gray-900 p-6 rounded-xl shadow-lg flex-col items-center">
+                        <span class="text-4xl font-bold text-brand-600">15+</span>
+                        <span class="text-sm font-bold uppercase tracking-wide">Years Exp.</span>
+                    </div>
+                </div>
+                <div class="md:w-1/2">
+                    <h2 class="text-3xl md:text-4xl font-bold mb-6">Why Neighbors Trust AquaFlow</h2>
+                    <p class="text-brand-100 text-lg mb-6 leading-relaxed">
+                        We are a family-owned business dedicated to keeping your home running smoothly. We believe in honest pricing, quality workmanship, and treating your home with the respect it deserves.
+                    </p>
+                    
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-start gap-3">
+                            <i data-lucide="check-circle-2" class="w-6 h-6 text-accent-500 shrink-0 mt-0.5"></i>
+                            <span><strong class="text-white">Upfront Pricing:</strong> You approve the price before we start the work.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i data-lucide="check-circle-2" class="w-6 h-6 text-accent-500 shrink-0 mt-0.5"></i>
+                            <span><strong class="text-white">Licensed Technicians:</strong> Background-checked and drug-tested for your peace of mind.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i data-lucide="check-circle-2" class="w-6 h-6 text-accent-500 shrink-0 mt-0.5"></i>
+                            <span><strong class="text-white">Cleanliness Guarantee:</strong> We wear shoe covers and clean up the work area.</span>
+                        </li>
+                    </ul>
+
+                    <a href="#reviews" class="text-white border-b-2 border-accent-500 pb-1 hover:text-accent-500 transition-colors inline-flex items-center gap-2">
+                        Read our customer stories <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section id="reviews" class="py-20 bg-gray-50">
+        <div class="container mx-auto px-4 md:px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Don't Just Take Our Word For It</h2>
+                <div class="flex justify-center items-center gap-2 mb-2">
+                    <div class="flex text-accent-500">
+                        <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                        <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                        <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                        <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                        <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                    </div>
+                    <span class="font-bold text-gray-700">5.0 Star Average</span>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Review 1 -->
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-gray-100">
+                    <div class="flex items-center gap-1 mb-4 text-accent-500">
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                    </div>
+                    <p class="text-gray-600 mb-6 italic">"Came out on a Sunday night when my basement was flooding. Fixed the pipe in under an hour and the price was very reasonable. Lifesavers!"</p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-10 h-10 rounded-full bg-gray-200 flex items-center justify-center text-gray-500 font-bold">SM</div>
+                        <div>
+                            <p class="font-bold text-gray-900">Sarah M.</p>
+                            <p class="text-xs text-gray-500">Homeowner</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review 2 -->
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-gray-100">
+                    <div class="flex items-center gap-1 mb-4 text-accent-500">
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                    </div>
+                    <p class="text-gray-600 mb-6 italic">"I've used AquaFlow for three different properties now. They are always on time, professional, and explain exactly what needs to be done."</p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-10 h-10 rounded-full bg-gray-200 flex items-center justify-center text-gray-500 font-bold">JD</div>
+                        <div>
+                            <p class="font-bold text-gray-900">James D.</p>
+                            <p class="text-xs text-gray-500">Property Manager</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review 3 -->
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-gray-100">
+                    <div class="flex items-center gap-1 mb-4 text-accent-500">
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                    </div>
+                    <p class="text-gray-600 mb-6 italic">"Replaced my old water heater with a tankless system. The installation was neat and they cleaned up everything afterwards. Highly recommend."</p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-10 h-10 rounded-full bg-gray-200 flex items-center justify-center text-gray-500 font-bold">MR</div>
+                        <div>
+                            <p class="font-bold text-gray-900">Mike R.</p>
+                            <p class="text-xs text-gray-500">Local Resident</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact CTA -->
+    <section id="contact" class="py-20 bg-white">
+        <div class="container mx-auto px-4 md:px-6">
+            <div class="bg-brand-900 rounded-3xl overflow-hidden shadow-2xl flex flex-col md:flex-row">
+                <!-- Contact Info -->
+                <div class="md:w-1/2 p-10 md:p-16 text-white flex flex-col justify-center">
+                    <h2 class="text-3xl font-bold mb-6">Ready to fix that leak?</h2>
+                    <p class="text-brand-100 mb-10 text-lg">Contact us today for immediate service or to schedule a future appointment.</p>
+                    
+                    <div class="space-y-6">
+                        <div class="flex items-start gap-4">
+                            <div class="bg-white/10 p-3 rounded-lg">
+                                <i data-lucide="phone" class="w-6 h-6 text-accent-500"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm text-brand-200">Phone</p>
+                                <p class="text-xl font-bold">(555) 123-4567</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start gap-4">
+                            <div class="bg-white/10 p-3 rounded-lg">
+                                <i data-lucide="mail" class="w-6 h-6 text-accent-500"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm text-brand-200">Email</p>
+                                <p class="text-xl font-bold">help@aquaflow.com</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start gap-4">
+                            <div class="bg-white/10 p-3 rounded-lg">
+                                <i data-lucide="map-pin" class="w-6 h-6 text-accent-500"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm text-brand-200">Service Area</p>
+                                <p class="text-xl font-bold">Downtown & Surrounding Suburbs</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Simple Map Placeholder / CTA Image -->
+                <div class="md:w-1/2 bg-gray-200 relative min-h-[300px]">
+                    <img src="pipe.avif" 
+                         alt="Tools" 
+                         class="absolute inset-0 w-full h-full object-cover"
+                         onerror="this.src='https://placehold.co/600x400/e0f2fe/0369a1?text=Map+Location'">
+                    <div class="absolute inset-0 bg-brand-900/20"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-gray-400 py-12 border-t border-gray-800">
+        <div class="container mx-auto px-4 md:px-6">
+            <div class="grid md:grid-cols-4 gap-8 mb-8">
+                <div class="col-span-1 md:col-span-2">
+                    <div class="flex items-center gap-2 mb-4 text-white">
+                        <i data-lucide="droplets" class="w-6 h-6 text-brand-500"></i>
+                        <span class="text-xl font-bold">AquaFlow</span>
+                    </div>
+                    <p class="max-w-xs text-sm">Professional plumbing services you can rely on. Serving the community with integrity and expertise since 2010.</p>
+                </div>
+                
+                <div>
+                    <h4 class="text-white font-bold mb-4">Quick Links</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#services" class="hover:text-brand-500 transition-colors">Services</a></li>
+                        <li><a href="#about" class="hover:text-brand-500 transition-colors">About Us</a></li>
+                        <li><a href="#reviews" class="hover:text-brand-500 transition-colors">Reviews</a></li>
+                        <li><a href="#contact" class="hover:text-brand-500 transition-colors">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-white font-bold mb-4">Service Hours</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li class="flex justify-between"><span>Mon - Fri:</span> <span>7am - 7pm</span></li>
+                        <li class="flex justify-between"><span>Saturday:</span> <span>8am - 5pm</span></li>
+                        <li class="flex justify-between text-accent-500 font-bold"><span>Emergency:</span> <span>24/7</span></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="pt-8 border-t border-gray-800 flex flex-col md:flex-row justify-between items-center text-xs gap-4">
+                <p>&copy; 2024 AquaFlow Plumbing. All rights reserved.</p>
+                <div class="flex gap-4">
+                    <a href="#" class="hover:text-white transition-colors">Privacy Policy</a>
+                    <a href="#" class="hover:text-white transition-colors">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Mobile Sticky Call Button -->
+    <div class="md:hidden fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 p-4 z-40 mb-safe-area shadow-[0_-5px_10px_rgba(0,0,0,0.05)]">
+        <a href="tel:5551234567" class="w-full bg-accent-600 text-white font-bold py-3 rounded-lg flex items-center justify-center gap-2 shadow-lg">
+            <i data-lucide="phone" class="w-5 h-5"></i>
+            Call Now: (555) 123-4567
+        </a>
+    </div>
+
+    <script>
+        // Initialize Icons
+        lucide.createIcons();
+
+        // Mobile Menu Toggle logic
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const closeMenuBtn = document.getElementById('close-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        function toggleMenu() {
+            const isClosed = mobileMenu.classList.contains('translate-x-full');
+            if (isClosed) {
+                mobileMenu.classList.remove('translate-x-full');
+                document.body.style.overflow = 'hidden'; // Prevent scrolling when menu is open
+            } else {
+                mobileMenu.classList.add('translate-x-full');
+                document.body.style.overflow = '';
+            }
+        }
+
+        mobileMenuBtn.addEventListener('click', toggleMenu);
+        closeMenuBtn.addEventListener('click', toggleMenu);
+
+        // Close menu when clicking a link
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', toggleMenu);
+        });
+
+        // Form Handling
+        function handleFormSubmit(e) {
+            e.preventDefault();
+            const form = document.getElementById('hero-form');
+            const successMsg = document.getElementById('form-success');
+            
+            // Simulate API call
+            const btn = form.querySelector('button');
+            const originalText = btn.innerHTML;
+            btn.innerHTML = 'Sending...';
+            btn.disabled = true;
+
+            setTimeout(() => {
+                form.style.display = 'none';
+                successMsg.classList.remove('hidden');
+                btn.innerHTML = originalText;
+                btn.disabled = false;
+            }, 1000);
+        }
+
+        function resetForm() {
+            const form = document.getElementById('hero-form');
+            const successMsg = document.getElementById('form-success');
+            
+            form.reset();
+            form.style.display = 'block';
+            successMsg.classList.add('hidden');
+        }
+
+        // Header Scroll Effect
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('header');
+            if (window.scrollY > 20) {
+                header.classList.add('shadow-lg');
+                header.classList.add('bg-white/95');
+                header.classList.add('backdrop-blur-sm');
+            } else {
+                header.classList.remove('shadow-lg');
+                header.classList.remove('bg-white/95');
+                header.classList.remove('backdrop-blur-sm');
+            }
+        });
+    </script>
+</body>
+</html>
